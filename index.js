@@ -21,7 +21,7 @@ var replayDamageUrl = new URL(`api/public/v1/replays/${testReplayId}/damage`, sf
 var replayInputsUrl = new URL(`api/public/v1/replays/${testReplayId}/inputs`, sfStatsUrl)
 var replayCombosUrl = new URL(`api/public/v1/replays/${testReplayId}/combos`, sfStatsUrl)
 
-printPlayerMatchesInfo();
+printReplayCombos();
 
 //player overview
 async function printPlayerOverviewInfo() {
@@ -146,6 +146,14 @@ async function printPlayerRatingsInfo() {
 //replay overview
 async function printReplayOverviewInfo() {
 	var overviewResponse = await getRequest(replayOverviewUrl);
+
+	console.log(`Played At: ${overviewResponse.tables[0].rows[0].playedAt}`);
+	console.log(`Battle type: ${overviewResponse.tables[0].rows[0].battleType}`);
+	console.log(`Home name: ${overviewResponse.tables[0].rows[0].homeName}`);
+	console.log(`Home character: ${overviewResponse.tables[0].rows[0].homeCharacter}`);
+	console.log(`Away name: ${overviewResponse.tables[0].rows[0].awayName}`);
+	console.log(`Away character: ${overviewResponse.tables[0].rows[0].awayCharacter}`);
+	console.log(`Winner name: ${overviewResponse.tables[0].rows[0].winnerName}`);
 }
 
 //damage
@@ -161,6 +169,12 @@ async function printReplayInputs() {
 //combos
 async function printReplayCombos() {
 	var combosResponse = await getRequest(replayCombosUrl);
+
+	var combos = combosResponse.tables[0].rows;
+	combos.forEach(combo => {
+		console.log(`Player ${combo.player} combo:\n${combo.notation}`);
+		console.log(`${combo.hits} hits, ${combo.damage} damage\n`);
+	});
 }
 
 async function getRequest(url) {
