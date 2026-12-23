@@ -1,0 +1,5 @@
+site_name: SF6 Stats Unofficial Documentation
+
+nav:
+  - Home: index.md
+  - Sample Scripts: sample-scripts.md
